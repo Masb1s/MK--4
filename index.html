@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Task List</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input { padding: 8px; width: 200px; }
+        button { padding: 8px 12px; margin-left: 5px; }
+        ul { margin-top: 15px; padding-left: 20px; }
+        li { cursor: pointer; margin: 4px 0; }
+        li:hover { color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Список завдань</h2>
+
+<input id="taskInput" type="text" placeholder="Нове завдання">
+<button id="addBtn">Додати</button>
+
+<ul id="taskList"></ul>
+
+<script>
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+    const taskInput = document.getElementById("taskInput");
+
+    addBtn.addEventListener("click", () => {
+        const text = taskInput.value.trim();
+        if (text === "") return;
+
+        const li = document.createElement("li");
+        li.textContent = text;
+        taskList.appendChild(li);
+
+        taskInput.value = "";
+    });
+
+    taskList.addEventListener("click", (event) => {
+        if (event.target.tagName === "LI") {
+            event.target.remove();
+        }
+    });
+</script>
+
+</body>
+</html>
